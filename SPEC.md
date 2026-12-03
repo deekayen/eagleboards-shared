@@ -388,7 +388,15 @@ that each version's palette file still holds every value.
   as if it wouldn't select; and a sign-in that goes through returns straight
   to the welcome page, whose list shows the new name first, with no
   confirmation page to click past. The adult form's list of youth is for the
-  adult who will introduce one (D-23).
+  adult who will introduce one (D-23). *Amended 2026-12-03 by the owner:*
+  stations may be laptops without a touch screen, as at the owner's events,
+  where people tapped the screen, which does nothing, and walked away
+  believing they had signed in. So the welcome page draws its two ways in for
+  the device: big tiles where any pointer is coarse (a tablet, a phone, a
+  touch screen), and ordinary buttons with only a mouse or touchpad. No page
+  names the device or what it can't do. A sign-in with no answer in 15
+  seconds says the scheduler didn't answer and keeps the form. A sign-in that goes
+  through still returns straight to the welcome page with no message.
 
 ### Resolved open questions
 

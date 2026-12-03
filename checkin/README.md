@@ -1,8 +1,30 @@
 # Check-in pages
 
-These are the pages the tablets at the door load, as does anyone who scans
-the check-in QR code on their phone. Every version of Eagle Boards serves
-this one design unchanged (SPEC.md D-18).
+These are the pages the stations at the door load, tablets or laptops, as
+does anyone who scans the check-in QR code on their phone. Every version of
+Eagle Boards serves this one design unchanged (SPEC.md D-18).
+
+## Tablets and laptops
+
+Big tiles invite a tap, and on a laptop without a touch screen a tap does
+nothing. At one event people tapped Sign in and walked away believing they
+had signed in. So the welcome page draws its two ways in for the device,
+with CSS alone (`any-pointer: coarse`):
+
+- Where a finger can choose them (a tablet, a phone, a touch screen): big
+  tiles.
+- With only a mouse or touchpad: ordinary buttons, like Sign in and Cancel.
+
+No page names the device or says what it can't do. Emulate touch in the
+browser's developer tools to see the tiles.
+
+A sign-in with no answer in 15 seconds (`EB_SEND_TIMEOUT_MS`) says the
+scheduler didn't answer and keeps the form, where it used to say "Signing
+you in…" for as long as the network was out. The page can't tell whether
+the sign-in arrived, so it doesn't say; sending it again updates the same
+record. A sign-in that goes through
+returns straight to the welcome page, as before, with no confirmation
+message.
 
 | File | What |
 |---|---|
@@ -15,8 +37,8 @@ this one design unchanged (SPEC.md D-18).
 ## Built for a shared laptop
 
 Many people sign in on a shared laptop, and some can't scroll with a
-trackpad. So on a laptop-sized window (1024×620 and up, including a
-1366×768 laptop and a 1920×1080 one at Windows' 150% scaling) each form fits
+trackpad. So on a laptop-sized window (1280×600 of page and up, including
+a 1366×768 laptop and a 1920×1080 one at Windows' 150% scaling) each form fits
 without scrolling: the fields spread into two columns (youth) or three
 (adult), and only a phone gets one long column. **Sign in** and **Cancel** are
 pinned to the bottom of the window as well, so they are on screen however
@@ -85,10 +107,10 @@ How each part is met, and how it was checked:
 | 1.4.3 Contrast (minimum), 1.4.11 Non-text contrast | Fixed colors (not the device's accent), 20 pairs measured in light and dark by `scripts/check-contrast.js`: text 4.5:1 or better, field borders and the focus ring 3:1 or better |
 | 1.4.4 Resize text, 1.4.10 Reflow, 1.4.12 Text spacing | Sizes in `rem`; one column with no sideways scrolling at 320px wide, also with WCAG's extra line, letter, and word spacing applied |
 | 2.1.1 Keyboard | Everything is a link, button, or field; the two scrolling lists take focus so they can be scrolled from the keyboard |
-| 2.2.1 Timing adjustable | Nothing is timed. Signing in goes straight back to the welcome page, where the new name heads the list: no confirmation page to read before it moves on, or to click past |
+| 2.2.1 Timing adjustable | No step gives the person a time limit. Signing in goes straight back to the welcome page, where the new name heads the list, with no confirmation page to read before it moves on or to click past. Only the page's wait for the scheduler is timed: with no answer in 15 seconds, the form stays so the person can try again |
 | 2.2.2 Pause, stop, hide | Nothing moves or updates on its own: the signed-in lists load when the welcome page opens (after every sign-in) and stay put |
 | 2.4.2 Page titled, 2.4.6 Headings and labels | A distinct title per page; labels say what to enter |
-| 2.4.7 Focus visible, 2.4.11 Focus not obscured | A 3px ring on every control. The pinned Sign in bar never hides the field in focus: the page keeps a scroll margin the height of the bar, checked on every field at phone size |
+| 2.4.7 Focus visible, 2.4.11 Focus not obscured | A 3px ring on every control. The pinned Sign in bar never hides the field in focus: the page keeps a scroll margin the height of the bar, which follows the bar as a message makes it taller, checked on every field at phone size. After a sign-in that fails, focus goes back to Sign in |
 | 2.5.3 Label in name | Visible labels are the accessible names |
 | 2.5.8 Target size | Every control is at least 44px tall; Sign in is never off screen |
 | 3.1.1 Language of page | `lang="en"` |
@@ -104,6 +126,7 @@ showing every error: no violations. axe leaves the contrast of rows scrolled
 out of view inside the two lists undecided (it cannot sample a clipped
 background); they use the same colors the contrast script measures.
 
-**On the tablets:** turn off the browser's saved form entries (autofill) so one
-person's details are never offered to the next, and let the device's own
-light/dark setting and text size stand: the pages follow both.
+**On the stations:** turn off the browser's saved form entries (autofill) so
+one person's details are never offered to the next, and let the device's own
+light/dark setting and text size stand: the pages follow both. On a laptop,
+open the page in a full-screen browser window so the Sign in bar is in view.

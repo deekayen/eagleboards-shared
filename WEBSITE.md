@@ -45,6 +45,12 @@ text on each one says exactly what it shows, so it changes with the image.
 
 What has changed since each version's pictures were taken.
 
+- 2026-12-03, every page with `checkin.png`, `youth.png`, or `adult.png`
+  (and `mac/checkin.png`, `windows/checkin.png`): with a mouse or
+  touchpad, the welcome page's ways in are ordinary buttons, not big tiles
+  (SPEC.md D-18, amended 2026-12-03). Re-shoot each version's once it
+  serves the new pages; a headless browser has no touch, so its shots show
+  the buttons. Say on the page that a tablet shows big tiles.
 - 2026-11-12, `mac.md` and `_index.md`: only `windows.md` writes menu paths
   as **Edit** > **Undo**. These two still use the older bold-with-arrow style
   (**Help › Eagle Boards help**). Java has no menu bar, so `java.md` has no
@@ -103,8 +109,9 @@ What has changed since each version's pictures were taken.
   `dotnet run --project tests/EagleBoards.UiSnapshots -c Release -- --site <dir>`
   in the Windows repository renders `event.png`, `seat-board.gif`, and
   `complete-board.gif` with this cast, and photographs the shared check-in
-  pages (`checkin.png`, `youth.png`, `adult.png`) as a 1180x820 tablet shows
-  them, through Edge headless. Those three serve every version's page, and
+  pages (`checkin.png`, `youth.png`, `adult.png`) in a 1180x820 window
+  through Edge headless. Edge headless has no touch, so since 2026-12-03 the
+  welcome page shows the mouse-and-touchpad buttons, not a tablet's tiles. Those three serve every version's page, and
   the 2026-11-12 set is the one on the site, light, in Segoe UI. The
   2026-10-09 `checkin.png` and `youth.png` had been shot on a Mac instead,
   with a headless Brave driven over the DevTools protocol against the Java
