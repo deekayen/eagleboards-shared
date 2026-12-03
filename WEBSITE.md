@@ -35,9 +35,9 @@ text on each one says exactly what it shows, so it changes with the image.
 
 | Page | Version | Images | Taken |
 |---|---|---|---|
-| `content/docs/scheduler/java.md` | Java | `checkin.png`, `youth.png`, `adult.png` (the shared check-in pages), `java/event.png`, `java/seat-board.gif`, `java/complete-board.gif`, `java/results.png`, `java/settings.png` | `checkin.png`, `youth.png`, and `adult.png` 2026-11-12; `java/event.png`, `java/seat-board.gif`, and `java/complete-board.gif` 2026-10-09; `java/results.png` and `java/settings.png` 2026-09-28 (they came out the same) |
-| `content/docs/scheduler/mac.md` | Mac | `mac/event.png`, `mac/seat-board.gif`, `mac/complete-board.gif`, `mac/checkin.png` | 2026-10-25; `mac/checkin.png` 2026-11-12 |
-| `content/docs/scheduler/windows.md` | Windows | `windows/event.png`, `windows/seat-board.gif`, `windows/complete-board.gif`, `windows/checkin.png` | 2026-10-25, and a fresh `--site` render of 2026-11-12 (Windows at 8eeb5a0) is byte-identical to all three; `windows/checkin.png` 2026-11-12 |
+| `content/docs/scheduler/java.md` | Java | `checkin.png`, `youth.png`, `adult.png` (the shared check-in pages), `java/event.png`, `java/seat-board.gif`, `java/complete-board.gif`, `java/results.png`, `java/settings.png` | `checkin.png`, `youth.png`, and `adult.png` 2026-12-03, on a Mac in the system font; `java/event.png`, `java/seat-board.gif`, and `java/complete-board.gif` 2026-10-09; `java/results.png` and `java/settings.png` 2026-09-28 (they came out the same) |
+| `content/docs/scheduler/mac.md` | Mac | `mac/event.png`, `mac/seat-board.gif`, `mac/complete-board.gif`, `mac/checkin.png` | 2026-10-25; `mac/checkin.png` 2026-12-03 |
+| `content/docs/scheduler/windows.md` | Windows | `windows/event.png`, `windows/seat-board.gif`, `windows/complete-board.gif`, `windows/checkin.png` | 2026-10-25, and a fresh `--site` render of 2026-11-12 (Windows at 8eeb5a0) is byte-identical to all three; `windows/checkin.png` 2026-12-03 |
 | `content/docs/scheduler/_index.md` | All | `java/event.png`, with the same alt text as on `java.md`; the rest lists the features and compares the three versions | 2026-10-09 |
 | `README.md` in this repository | All | `java/event.png`, `mac/event.png`, and `windows/event.png`, linked by their site URLs, so a re-shoot reaches it with the site. Its alt text names only the version, so it doesn't change with the image | follows the site |
 
@@ -45,12 +45,6 @@ text on each one says exactly what it shows, so it changes with the image.
 
 What has changed since each version's pictures were taken.
 
-- 2026-12-03, every page with `checkin.png`, `youth.png`, or `adult.png`
-  (and `mac/checkin.png`, `windows/checkin.png`): with a mouse or
-  touchpad, the welcome page's ways in are ordinary buttons, not big tiles
-  (SPEC.md D-18, amended 2026-12-03). Re-shoot each version's once it
-  serves the new pages; a headless browser has no touch, so its shots show
-  the buttons. Say on the page that a tablet shows big tiles.
 - 2026-11-12, `mac.md` and `_index.md`: only `windows.md` writes menu paths
   as **Edit** > **Undo**. These two still use the older bold-with-arrow style
   (**Help › Eagle Boards help**). Java has no menu bar, so `java.md` has no
@@ -111,13 +105,17 @@ What has changed since each version's pictures were taken.
   `complete-board.gif` with this cast, and photographs the shared check-in
   pages (`checkin.png`, `youth.png`, `adult.png`) in a 1180x820 window
   through Edge headless. Edge headless has no touch, so since 2026-12-03 the
-  welcome page shows the mouse-and-touchpad buttons, not a tablet's tiles. Those three serve every version's page, and
-  the 2026-11-12 set is the one on the site, light, in Segoe UI. The
-  2026-10-09 `checkin.png` and `youth.png` had been shot on a Mac instead,
-  with a headless Brave driven over the DevTools protocol against the Java
-  jar serving the demo event (same 1180x820 at 2x, light), because Brave's
-  one-shot `--screenshot` hangs on the pages' event stream. Those drew in
-  the system font. Use that route only where Edge is not available.
+  welcome page shows the mouse-and-touchpad buttons, not a tablet's tiles.
+  Those three serve every version's page; the 2026-11-12 set was shot this
+  way, in Segoe UI. The 2026-12-03 set on the site was shot on a Mac
+  instead, as the 2026-10-09 one was, with a headless Brave driven over the
+  DevTools protocol (Brave's one-shot `--screenshot` hangs on the pages'
+  event stream): 1180x820 at 2x, light set by `Emulation.setEmulatedMedia`,
+  against the Java jar at 16f8d8d serving `java-scene.mjs --event`'s folder.
+  Every stamp in that folder was moved so the scene's 20:00 is 20:00, as the
+  Windows tool's clock has it, so the youth signed in from 18:55 to 19:21.
+  Those draw in the system font. Use that route only where Edge is not
+  available.
   The snapshot tool also renders `event-light.png`, the same window in light:
   eagleboards-windows's README uses the same shots (`docs/images/`, with
   `event-light.png` as its `event.png` and the site's `event.png` as
